@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ahmed Tarek — تصميم وتطوير مواقع</title>
+  <style>
+    :root{
+      --bg: #0b0b0b;
+      --card: #0f0f0f;
+      --gold: #d4af37;
+      --gold-2: #c79e2f;
+      --muted: #bfbfbf;
+      --accent: rgba(212,175,55,0.12);
+      --glass: rgba(255,255,255,0.03);
+      --radius: 12px;
+      --maxw: 1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg,#050505 0%, #0b0b0b 100%);
+      color:#eee;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+    }
+
+    a{color:var(--gold); text-decoration:none}
+    header{
+      position:sticky; top:0; z-index:1000;
+      background: linear-gradient(90deg, rgba(15,15,15,0.85), rgba(10,10,10,0.75));
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(212,175,55,0.06);
+      padding:12px 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+    .container{max-width:var(--maxw); margin:0 auto; padding:0 18px;}
+
+    /* Navbar */
+    .nav-flex{
+      display:flex; align-items:center; gap:16px; justify-content:space-between;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+    }
+    .avatar{
+      width:60px; height:60px; border-radius:50%;
+      overflow:hidden; flex:0 0 60px;
+      border: 2px solid rgba(212,175,55,0.18);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.6), 0 0 18px rgba(212,175,55,0.06) inset;
+    }
+    .avatar img{width:100%; height:100%; object-fit:cover; display:block}
+
+    .brand h1{margin:0; font-size:1.05rem; color:var(--gold); letter-spacing:0.6px}
+    .brand p{margin:0; font-size:0.82rem; color:var(--muted)}
+
+    nav ul{display:flex; gap:18px; align-items:center; margin:0; padding:0; list-style:none}
+    nav a.nav-link{
+      color:#efefef; font-weight:600; padding:8px 10px;
+      border-radius:8px; transition:all .25s;
+    }
+    nav a.nav-link:hover{
+      color:var(--bg); background:linear-gradient(90deg,var(--gold) 0%, var(--gold-2) 100%);
+      box-shadow: 0 6px 18px rgba(212,175,55,0.14);
+    }
+
+    /* Hero */
+    .hero{
+      display:flex; gap:28px; align-items:center; justify-content:space-between;
+      padding:64px 18px; margin-top:6px;
+    }
+    .hero-left{
+      flex:1; max-width:640px;
+    }
+    .kicker{
+      display:inline-block; background:var(--accent); color:var(--gold);
+      padding:6px 10px; border-radius:999px; font-weight:700; font-size:0.85rem;
+      margin-bottom:14px;
+    }
+    .hero h2{
+      margin:0 0 12px 0; font-size:2.1rem; color: #fff;
+      text-shadow: 0 8px 30px rgba(0,0,0,0.7);
+    }
+    .hero p.lead{color:#dcdcdc; margin:0 0 20px; font-size:1rem;}
+    .cta-row{display:flex; gap:12px; align-items:center}
+    .btn-primary{
+      background: linear-gradient(90deg,var(--gold),var(--gold-2));
+      color:#0b0b0b; border:none; padding:12px 18px; border-radius:10px;
+      font-weight:700; cursor:pointer; box-shadow: 0 8px 30px rgba(212,175,55,0.15);
+      transition: transform .18s ease, box-shadow .18s;
+    }
+    .btn-primary:hover{ transform: translateY(-4px); box-shadow: 0 14px 40px rgba(212,175,55,0.22) }
+
+    .btn-ghost{
+      background:transparent; color:var(--gold); border:1px solid rgba(212,175,55,0.14);
+      padding:10px 14px; border-radius:10px; font-weight:600;
+    }
+
+    /* Hero right: big circular portrait */
+    .hero-right{flex:0 0 320px; display:flex; justify-content:center}
+    .hero-card{
+      width:320px; height:320px; border-radius:50%; overflow:hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 2px solid rgba(212,175,55,0.12);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 60px rgba(212,175,55,0.04) inset;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .hero-card img{width:100%; height:100%; object-fit:cover; display:block}
+
+    /* Sections */
+    section{padding:38px 18px;}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: var(--radius); padding:22px; border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    }
+
+    /* About */
+    .about{
+      display:flex; gap:22px; align-items:center; flex-wrap:wrap;
+      max-width:var(--maxw); margin:0 auto;
+    }
+    .about .bio{flex:1 1 420px}
+    .about h3{color:var(--gold); margin:0 0 8px}
+    .about p{color:#d9d9d9; margin:0 0 12px}
+    .skills{display:flex; gap:12px; flex-wrap:wrap}
+    .chip{background:var(--glass); color:var(--gold); padding:8px 12px; border-radius:999px; font-weight:700; font-size:0.9rem; border:1px solid rgba(212,175,55,0.06)}
+
+    /* Services */
+    .services-grid{
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px; margin-top:16px;
+    }
+    .service-card{
+      padding:16px; border-radius:12px; overflow:hidden; position:relative;
+      transition:transform .25s ease, box-shadow .25s;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      border:1px solid rgba(255,255,255,0.025);
+    }
+    .service-card:hover{ transform: translateY(-8px); box-shadow: 0 22px 60px rgba(0,0,0,0.6) }
+    .svc-thumb{ width:100%; height:140px; border-radius:10px; overflow:hidden; margin-bottom:12px; }
+    .svc-thumb img{width:100%; height:100%; object-fit:cover; display:block; filter:contrast(0.9) saturate(1.05)}
+    .service-card h4{margin:6px 0 8px; color:var(--gold)}
+    .service-card p{margin:0; color:#d2d2d2; font-size:0.95rem}
+
+    /* Contact */
+    .contact-grid{ display:grid; grid-template-columns: 1fr 380px; gap:20px; align-items:start; }
+    .contact-left{ color:#d7d7d7 }
+    .contact-left h3{color:var(--gold)}
+    .meta{display:flex; gap:12px; flex-direction:column; margin-top:6px}
+    .meta .line{display:flex; gap:10px; align-items:center; color:#cfcfcf; font-weight:600}
+    .meta .line svg{width:18px; height:18px; fill:var(--gold)}
+
+    .contact-form input, .contact-form textarea{
+      width:100%; padding:12px; border-radius:8px; border:1px solid rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.01); color:#eee; resize:vertical;
+    }
+    .contact-form label{font-weight:700; color:#d6d6d6; display:block; margin-bottom:6px}
+    .contact-form button{
+      margin-top:6px; padding:12px 16px; border-radius:10px; border:none; cursor:pointer;
+      background: linear-gradient(90deg,var(--gold),var(--gold-2)); color:#0b0b0b; font-weight:800;
+      box-shadow: 0 10px 36px rgba(212,175,55,0.14);
+    }
+
+    /* Footer */
+    footer{padding:22px 18px; margin-top:20px; border-top:1px solid rgba(212,175,55,0.04)}
+    .footer-inner{max-width:var(--maxw); margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px}
+    .socials{display:flex; gap:10px}
+    .sbtn{width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.03); transition:all .18s}
+    .sbtn svg{width:20px; height:20px; fill:var(--gold)}
+    .sbtn:hover{ transform: translateY(-4px); box-shadow: 0 10px 30px rgba(212,175,55,0.12) }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{flex-direction:column-reverse; text-align:center}
+      .hero-right{order:-1}
+      .contact-grid{grid-template-columns:1fr}
+      header{padding:10px}
+      .avatar{width:52px;height:52px}
+    }
+    @media (max-width:480px){
+      .brand h1{font-size:0.95rem}
+      .hero h2{font-size:1.6rem}
+      .hero-card{width:220px;height:220px}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-flex">
+      <div class="brand">
+        <div class="avatar">
+          <!-- ضع صورة الملف في نفس المجلد باسم IMG-20240731-WA0010.jpg -->
+          <img src="imeags/IMG-20240731-WA0010.jpg" alt="Ahmed Tarek">
+        </div>
+        <div>
+          <h1>Ahmed Tarek</h1>
+          <p>مصمم ومطور ويب — حلول رقمية فخمة</p>
+        </div>
+      </div>
+
+      <nav aria-label="قائمة التنقل">
+        <ul>
+          <li><a class="nav-link" href="#home">الرئسية</a></li>
+          <li><a class="nav-link" href="#about">عنّي</a></li>
+          <li><a class="nav-link" href="#services">خدماتي</a></li>
+          <li><a class="nav-link" href="#contact">اتصل بنا</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-left">
+        <span class="kicker">خدمات احترافية</span>
+        <h2>أبني لك موقعًا يرفع علامتك — تصميم فخم، نتائج حقيقية</h2>
+        <p class="lead">أساعد الشركات وروّاد الأعمال على بناء حضور رقمي قوي، جذب عملاء جدد، وتحويل الزيارات إلى مبيعات باستخدام تصميم احترافي، سيو متقن، وإعلانات مدفوعة فعّالة.</p>
+        <div class="cta-row">
+          <a href="#contact" class="btn-primary">اطلب عرض سعر</a>
+          <a href="#services" class="btn-ghost">استعرض خدماتي</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card">
+          <img src="imeags/IMG-20240731-WA0010.jpg" alt="Ahmed Tarek">
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container">
+      <div class="about card">
+        <div class="bio">
+          <h3>عنّي</h3>
+          <p>أنا أحمد طارق — مصمم ومطور مواقع ويب أركز على الجمع بين التصميم الفاخر وتجربة مستخدم سلسة. أقدّم حلولًا متكاملة تشمل تصميم واجهات جذابة، تهيئة متقدمة لمحركات البحث، وإدارة حملات إعلانية تزيد من عائد استثمارك.</p>
+          <p>أؤمن بأن كل مشروع له طابعه الفريد، لذلك أعمل معك خطوة بخطوة من الفكرة إلى الإطلاق لضمان نتائج قابلة للقياس.</p>
+
+          <div class="skills" style="margin-top:14px">
+            <span class="chip">تصميم واجهات</span>
+            <span class="chip">SEO متقدم</span>
+            <span class="chip">إعلانات Google</span>
+            <span class="chip">ووردبريس & صيانة</span>
+            <span class="chip">تعديل & مواقع</span>
+          </div>
+        </div>
+
+        <div style="min-width:260px; display:flex; align-items:center; justify-content:center;">
+          <div style="width:220px; height:220px; border-radius:18px; overflow:hidden; border:1px solid rgba(255,255,255,0.03)">
+            <img src="imeags/WhatsApp Image 2025-08-12 at 4.38.50 PM.jpeg" alt="Ahmed" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="container">
+      <div class="card">
+        <h3 style="color:var(--gold); margin:0 0 14px">خدماتي</h3>
+        <p style="color:#d0d0d0; margin:0 0 12px">حلول متكاملة لبناء وتطوير وجودك الرقمي — من التصميم إلى التسويق.</p>
+
+        <div class="services-grid">
+          <article class="service-card" aria-labelledby="s1">
+            <div class="svc-thumb"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt=""></div>
+            <h4 id="s1">تصميم مواقع إلكترونية فاخرة</h4>
+            <p>تصاميم مميزة، تجربة مستخدم واضحة، ومواقع متجاوبة تعمل بسرعة on all devices — لترك انطباع يدوم.</p>
+          </article>
+
+          <article class="service-card" aria-labelledby="s2">
+            <div class="svc-thumb"><img src="https://images.unsplash.com/photo-1497493292307-31c376b6e479?auto=format&fit=crop&w=1200&q=80" alt=""></div>
+            <h4 id="s2">تهيئة المواقع لمحركات البحث (SEO)</h4>
+            <p>تحسين تقني ومحتوى موجه لرفع ترتيب موقعك في نتائج البحث وزيادة الزيارات العضوية ذات الجودة.</p>
+          </article>
+
+          <article class="service-card" aria-labelledby="s3">
+            <div class="svc-thumb"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80" alt=""></div>
+            <h4 id="s3">إعلانات Google الممولة</h4>
+            <p>إدارة حملات مدفوعة تستهدف العملاء المحتملين بدقة لزيادة التحويلات بأقل تكلفة ممكنة.</p>
+          </article>
+
+          <article class="service-card" aria-labelledby="s4">
+            <div class="svc-thumb"><img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1200&q=80" alt=""></div>
+            <h4 id="s4">تصميم ووردبريس مخصص</h4>
+            <p>مواقع ووردبريس مُصممة خصيصًا لعملك، سهلة الإدارة، ومهيأة للأداء والأمن.</p>
+          </article>
+
+          <article class="service-card" aria-labelledby="s5">
+            <div class="svc-thumb"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt=""></div>
+            <h4 id="s5">إدارة وصيانة المواقع</h4>
+            <p>تحديثات دورية، نسخ احتياطية، مراقبة الأداء، ودعم فني سريع لحماية استثمارك الرقمي.</p>
+          </article>
+
+          <article class="service-card" aria-labelledby="s5">
+            <div class="svc-thumb"><img src="imeags/Untitled.jpg" alt=""></div>
+                        <h4 id="s5">أستضافة المواقع الالكترونية</h4>
+
+            <p>تقدم قيمة تك العديد من خدمات استضافة المواقع باستخدام أحدث التقنيات وأفضل الأسعار. نوفر مجموعة من خطط الاستضافة المشتركة لتلبية احتياجات جميع العملاء.</p>
+          </article>
+
+          <article class="service-card" aria-labelledby="s5">
+            <div class="svc-thumb"><img src="imeags/hmed22.jpg" alt=""></div>
+            <h4 id="s5">كتابة المحتوى الإبداعي </h4>
+            <p>هي عملية إنشاء محتوى جذاب ومبتكر يهدف إلى جذب الجمهور وإلهامه، سواء كان ذلك في شكل مقالات، نصوص تسويقية،</p>
+          </article>
+
+          <article class="service-card" aria-labelledby="s5">
+            <div class="svc-thumb"><img src="imeags/images hmed ta.jpg" alt=""></div>
+            <h4 id="s5">الدعم الفني</h4>
+            <p>هو قسم يقدم المساعدة والمشورة للمستخدمين لحل المشكلات التقنية أو الاستفسارات المتعلقة بالموقع. يهدف إلى ضمان تجربة مستخدم سلسة وفعالة.
+</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container">
+      <div class="card">
+        <div class="contact-grid">
+          <div class="contact-left">
+            <h3>تواصل معي</h3>
+            <p style="color:#d0d0d0">هل لديك مشروع؟ أخبرني عنه — سأقدّم لك عرضًا واضحًا وقابلًا للتنفيذ يزيد من قيمة عملك.</p>
+
+            <div class="meta" style="margin-top:14px">
+              <div class="line"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zM4 8l8 5 8-5"/></svg><span>iopiil1234567890@gmail.com</span></div>
+              <div class="line"><svg viewBox="0 0 24 24"><path d="M21 16.5a16.38 16.38 0 01-3.8.9 8.07 8.07 0 01-4.4-1.1 8.06 8.06 0 01-2.9-3 8.06 8.06 0 01-1.1-4.4A16.38 16.38 0 017.5 3 2 2 0 005.6 1.8L3.4 3.9a2 2 0 00-.5 2.1A19.72 19.72 0 009.6 12.4 19.7 19.7 0 0016 18.9a19.72 19.72 0 006.4 6.7 2 2 0 002.1-.5l2.1-2.2A2 2 0 0023 21c0-1.5-.6-3-2-4.5z"/></svg><span> 01065037590 +2  </span></div>
+              <div class="line"><svg viewBox="0 0 24 24"><path d="M12 2.04c-5.5 0-9.96 4.46-9.96 9.96 0 4.41 2.86 8.15 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.61-3.37-1.19-3.37-1.19-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.84.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0112 6.85c.85.004 1.71.115 2.51.338 1.9-1.30 2.74-1.02 2.74-1.02.55 1.37.2 2.39.10 2.64.64.70 1.03 1.60 1.03 2.69 0 3.85-2.34 4.70-4.57 4.95.36.31.69.93.69 1.87 0 1.35-.01 2.44-.01 2.77 0 .27.18.59.69.48C19.1 20.15 22 16.41 22 12c0-5.5-4.46-9.96-9.96-9.96z"/></svg><span>المنصورة مصر</span></div>
+            </div>
+          </div>
+
+          <div class="contact-form">
+            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+              <label for="name">الاسم</label>
+              <input id="name" name="name" type="text" placeholder="الاسم الكامل" required>
+
+              <label for="email">البريد الإلكتروني</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+              <label for="phone">رقم الهاتف</label>
+              <input id="phone" name="phone" type="text" placeholder="+20 10...">
+
+              <label for="message">الرسالة</label>
+              <textarea id="message" name="message" rows="5" placeholder="أخبرني عن مشروعك..." required></textarea>
+
+              <button type="submit">أرسل الرسالة</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div style="color:#d0c9b1">
+        <strong style="color:var(--gold)">Ahmed Tarek</strong> — حقوق النشر © <span id="yr"></span>
+      </div>
+
+      <div class="socials">
+        <!-- Facebook -->
+        <a class="sbtn" href="https://www.facebook.com/share/1B16hMVpsd/" target="_blank" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.5 9.9v-7H8.9v-3h1.6V9.3c0-1.6.96-2.5 2.4-2.5.7 0 1.44.12 1.44.12v1.6h-.82c-.8 0-1.05.5-1.05 1v1.2h1.78l-.28 3h-1.5v7A10 10 0 0022 12z"/></svg>
+        </a>
+        <!-- WhatsApp -->
+        <a class="sbtn" href="https://wa.me+201065037590" target="_blank" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 1011 21.8L7 22l.4-4.1A11 11 0 0020.5 3.5zm-8.3 15.3c-1.9 0-3.3-.9-4.1-1.9l-.3-.4-2.6.7.7-2.5-.3-.4C6 13.9 6 11.7 7.9 10c.8-.7 1.8-1 3-1 .5 0 .9 0 1.3.1.5.1 1 .2 1.4.3.4.1.7.2 1.1.1.4 0 .8-.1 1.3-.5.5-.4.9-1 1.1-1.6.2-.6.1-1.2-.1-1.8-.3-.6-.8-1.1-1.6-1.4-.9-.3-1.9-.4-2.9-.4-2.6 0-5 1.9-6.3 4.3-.5 1-.6 2.5.2 4 .5.9 1.4 1.9 3.1 2.7 1.7.8 2.7.9 3.9.9 1 0 1.7-.2 2.1-.3.4-.1.9-.3 1.3-.4.4-.1.8-.3 1.1-.6v.3c0 1.3-1.9 2.8-3.8 2.8z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a class="sbtn" href="https://www.instagram.com/ahmed_19223?igsh=Z3Zhb2FobXBvemtv" target="_blank" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 5.9A4.1 4.1 0 107.9 12 4.1 4.1 0 0012 7.9zm6.5-.4a1 1 0 11-1 1 1 1 0 011-1zM12 9.5A2.5 2.5 0 1114.5 12 2.5 2.5 0 0112 9.5z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // dynamic year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // smooth reveal simple (fade/slide)
+    const reveal = (sel, opts={}) => {
+      const els = document.querySelectorAll(sel);
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting) e.target.style.transform = 'translateY(0)', e.target.style.opacity = 1, obs.unobserve(e.target);
+        });
+      }, {threshold: .15});
+      els.forEach(el=>{
+        el.style.opacity = 0; el.style.transform = 'translateY(14px)'; el.style.transition = 'all .9s cubic-bezier(.2,.9,.2,1)';
+        obs.observe(el);
+      });
+    }
+    reveal('.card'); reveal('.service-card'); reveal('.hero-left'); reveal('.hero-card');
+  </script>
+
+</body>
+</html>
